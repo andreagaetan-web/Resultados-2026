@@ -1,0 +1,393 @@
+
+<h2 class="sr-only">Dashboard Estado de Resultados SIGA TURISMO 2026 — enero y febrero, rubros expandibles</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Calibri,sans-serif;font-size:11px;color:var(--color-text-primary)}
+.wrap{border:0.5px solid var(--color-border-secondary);border-radius:10px;overflow:hidden}
+/* NAV */
+.nav{background:#2E7D32;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:0;background:#2E7D32;border-radius:5px;padding:2px 6px 2px 4px}
+.logo-chevron{font-size:22px;font-weight:900;color:#fff;line-height:1;margin-right:2px}
+.logo-si{font-size:20px;font-weight:700;color:#fff;line-height:1}
+.logo-ga{font-size:20px;font-weight:400;color:#fff;line-height:1}
+.logo-tur{font-size:8px;color:rgba(255,255,255,0.7);display:block;margin-top:-2px;letter-spacing:1px;text-transform:lowercase;padding-left:26px}
+.nav-title{color:rgba(255,255,255,0.85);font-size:11px;text-align:right;line-height:1.4}
+.nav-title strong{color:#fff;font-size:12px;display:block}
+/* TABS */
+.tabs{background:#1B5E20;display:flex;gap:0;padding:0 14px}
+.tab{padding:8px 14px;font-size:11px;font-family:Calibri,sans-serif;color:rgba(255,255,255,0.6);cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.tab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tab.on{color:#fff;border-bottom:2px solid #66BB6A;font-weight:500}
+/* BODY */
+.body{padding:12px 14px;background:var(--color-background-primary)}
+/* METRICS */
+.mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.met{background:var(--color-background-secondary);border-radius:7px;padding:8px 10px;border-left:3px solid #43A047}
+.met.r{border-left-color:#E53935}
+.met.a{border-left-color:#FB8C00}
+.met.b{border-left-color:#1E88E5}
+.met .ml{font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.met .mv{font-size:17px;font-weight:600;color:var(--color-text-primary)}
+.met.r .mv{color:#C62828}
+.met.b .mv{color:#1565C0}
+.met .ms{font-size:9px;color:var(--color-text-tertiary);margin-top:1px}
+/* CHART */
+.chart-legend{display:flex;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.cl{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--color-text-secondary)}
+.cs{width:11px;height:9px;border-radius:2px}
+.cl-line{display:flex;align-items:center;gap:3px}
+.cl-line-inner{position:relative;width:20px;height:2px;background:#FB8C00;border-radius:1px}
+.cl-line-inner::after{content:'';position:absolute;width:7px;height:7px;background:#FB8C00;border:1.5px solid #fff;border-radius:50%;top:-2.5px;left:6px}
+.cw{position:relative;width:100%;height:200px;margin-bottom:14px}
+/* TABLA RESUMEN */
+.sec-title{font-size:11px;font-weight:600;color:#2E7D32;margin:8px 0 5px;padding-bottom:3px;border-bottom:2px solid #43A047;text-transform:uppercase;letter-spacing:.4px}
+table.rt{width:100%;border-collapse:collapse;font-size:11px;font-family:Calibri,sans-serif;margin-bottom:12px}
+table.rt th{background:#2E7D32;color:#fff;padding:5px 8px;font-weight:500;font-size:10px;text-align:right}
+table.rt th:first-child{text-align:left}
+table.rt td{padding:4px 8px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:right;font-size:11px}
+table.rt td:first-child{text-align:left;color:var(--color-text-secondary)}
+table.rt tr.st td{background:#E8F5E9;font-weight:600;color:#2E7D32}
+table.rt tr.st td.neg{color:#B71C1C}
+table.rt tr.ft td{background:#1B5E20;color:#fff;font-weight:600}
+table.rt tr.ft td.neg{color:#FFCDD2}
+table.rt tr:not(.st):not(.ft):hover td{background:#F1F8E9}
+.pos{color:#2E7D32}
+.neg{color:#B71C1C}
+/* ÁRBOL */
+.col-h{display:flex;justify-content:flex-end;padding:0 10px 3px;margin-bottom:2px}
+.ch{min-width:90px;text-align:right;font-size:9px;color:#2E7D32;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.sec{margin-bottom:3px;border:0.5px solid var(--color-border-tertiary);border-radius:6px;overflow:hidden}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;cursor:pointer;background:var(--color-background-primary);border-left:3px solid #43A047;user-select:none}
+.sh.g{border-left-color:#E53935}
+.sh:hover{background:#F1F8E9}
+.sl{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:500;font-family:Calibri,sans-serif;flex:1}
+.ar{font-size:9px;color:#999;transition:transform .18s;display:inline-block;min-width:10px}
+.ar.o{transform:rotate(90deg)}
+.sv{display:flex;gap:0}
+.cv{text-align:right;min-width:90px;font-size:11px;font-family:Calibri,sans-serif}
+.cv .lh{font-size:9px;color:#999;display:block}
+.cv .nv{font-weight:500}
+.sb{display:none;border-top:0.5px solid var(--color-border-tertiary)}
+.sb.o{display:block}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:5px 10px 5px 22px;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary);font-family:Calibri,sans-serif}
+.sr:last-child{border-bottom:none}
+.sr:hover{background:#F1F8E9}
+.sn{color:var(--color-text-secondary);flex:1}
+.svs{display:flex;gap:0}
+.sv2{text-align:right;min-width:90px;font-size:11px}
+.bw{display:inline-block;font-size:9px;padding:1px 4px;border-radius:3px;margin-left:4px}
+.bw.w{background:#FFF3E0;color:#E65100}
+.bw.d{background:#FFEBEE;color:#B71C1C}
+.tr{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:6px;margin-bottom:3px;font-size:11px;font-weight:600;font-family:Calibri,sans-serif;border-left:3px solid #43A047}
+.tr.g{background:#E8F5E9;color:#2E7D32}
+.tr.r{background:#FFEBEE;border-left-color:#E53935}
+.tr.r span.neg{color:#B71C1C}
+/* ALERTAS */
+.al{border-radius:6px;padding:9px 11px;margin-bottom:7px;font-size:11px;font-family:Calibri,sans-serif}
+.al.d{background:#FFEBEE;border:0.5px solid #EF9A9A;color:#7F0000}
+.al.w{background:#FFF3E0;border:0.5px solid #FFCC80;color:#E65100}
+.al.ok{background:#E8F5E9;border:0.5px solid #A5D6A7;color:#1B5E20}
+.al strong{font-weight:600;display:block;margin-bottom:3px}
+.al ul{padding-left:14px;margin-top:2px}
+.al li{margin-bottom:2px}
+</style>
+
+<div class="wrap">
+<div class="nav">
+  <div>
+    <div class="logo">
+      <span class="logo-chevron">›</span><span class="logo-si">Si</span><span class="logo-ga">ga</span>
+    </div>
+    <span class="logo-tur">turismo</span>
+  </div>
+  <div class="nav-title">
+    <strong>Estado de Resultados 2026</strong>
+    Saldo ARS &nbsp;·&nbsp; Acumulado mensual
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="setTab('anual',this)">Acumulado anual</button>
+  <button class="tab" onclick="setTab('ene',this)">Enero 2026</button>
+  <button class="tab" onclick="setTab('feb',this)">Febrero 2026</button>
+  <button class="tab" onclick="setTab('alertas',this)">Irregularidades</button>
+</div>
+
+<div class="body">
+
+<!-- ACUMULADO -->
+<div id="v-anual">
+  <div class="mets">
+    <div class="met"><div class="ml">Ventas totales</div><div class="mv">$10.754M</div><div class="ms">Facturación bruta</div></div>
+    <div class="met"><div class="ml">Total ingresos</div><div class="mv">$562M</div><div class="ms">Margen bruto 5.23%</div></div>
+    <div class="met r"><div class="ml">Costos fijos</div><div class="mv">$427M</div><div class="ms">Personal + estructura</div></div>
+    <div class="met b"><div class="ml">Utilidad final</div><div class="mv">$57.3M</div><div class="ms">Incl. resultados financieros</div></div>
+  </div>
+
+  <div class="chart-legend">
+    <div class="cl"><div class="cs" style="background:#43A047"></div>Ingresos totales (M ARS)</div>
+    <div class="cl"><div class="cs" style="background:#E53935"></div>Costos fijos (M ARS)</div>
+    <div class="cl"><div class="cl-line"><div class="cl-line-inner"></div></div>Utilidad operativa (M ARS)</div>
+  </div>
+  <div class="cw"><canvas id="cChart" role="img" aria-label="Barras de ingresos y costos por mes, línea de utilidad operativa. Enero: ingresos 345.7M, costos 216.3M, utilidad 80.1M. Febrero: ingresos 216.4M, costos 210.4M, utilidad -42.3M.">Enero ingresos 345.7M costos 216.3M utilidad 80.1M. Febrero ingresos 216.4M costos 210.4M utilidad -42.3M.</canvas></div>
+
+  <div class="sec-title">Resumen por rubro — Enero / Febrero / Acumulado</div>
+  <table class="rt">
+    <thead><tr><th>Rubro</th><th>Enero</th><th>Febrero</th><th>Acumulado</th></tr></thead>
+    <tbody>
+      <tr><td>Ventas totales</td><td class="pos">$5,932M</td><td class="pos">$4,822M</td><td class="pos">$10,754M</td></tr>
+      <tr><td>1.1 Utilidad — comisiones</td><td class="pos">$272.7M</td><td class="pos">$183.1M</td><td class="pos">$455.8M</td></tr>
+      <tr><td>1.2 Otros ingresos</td><td class="pos">$73.0M</td><td class="pos">$33.3M</td><td class="pos">$106.3M</td></tr>
+      <tr class="st"><td>TOTAL INGRESOS</td><td>$345.7M</td><td>$216.4M</td><td>$562.1M</td></tr>
+      <tr><td>2.1 Gastos variables</td><td class="neg">-$49.3M</td><td class="neg">-$48.3M</td><td class="neg">-$97.6M</td></tr>
+      <tr class="st"><td>CMG</td><td>$296.4M</td><td>$168.1M</td><td>$464.5M</td></tr>
+      <tr><td>3.1 Gastos de personal</td><td class="neg">-$119.7M</td><td class="neg">-$129.7M</td><td class="neg">-$249.4M</td></tr>
+      <tr><td>3.2 Honorarios</td><td class="neg">-$26.3M</td><td class="neg">-$27.6M</td><td class="neg">-$53.9M</td></tr>
+      <tr><td>3.3–3.8 Otros costos fijos</td><td class="neg">-$18.3M</td><td class="neg">-$14.4M</td><td class="neg">-$32.7M</td></tr>
+      <tr><td>3.9 Gastos bancarios</td><td class="neg">-$52.0M</td><td class="neg">-$38.7M</td><td class="neg">-$90.7M</td></tr>
+      <tr class="st"><td>TOTAL COSTOS FIJOS</td><td class="neg">-$216.3M</td><td class="neg">-$210.4M</td><td class="neg">-$426.7M</td></tr>
+      <tr class="st"><td>UTILIDAD OPERATIVA</td><td>$80.1M</td><td class="neg">-$42.3M</td><td>$37.8M</td></tr>
+      <tr><td>4.1 Resultados financieros</td><td class="pos">$8.6M</td><td class="pos">$10.9M</td><td class="pos">$19.5M</td></tr>
+      <tr class="ft"><td>UTILIDAD FINAL</td><td>$88.7M</td><td class="neg">-$31.4M</td><td>$57.3M</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-title">Detalle por rubro</div>
+  <div class="col-h">
+    <div class="ch">Enero</div>
+    <div class="ch">Febrero</div>
+    <div class="ch">Acumulado</div>
+  </div>
+  <div id="tree-anual"></div>
+</div>
+
+<!-- ENERO -->
+<div id="v-ene" style="display:none">
+  <div class="mets">
+    <div class="met"><div class="ml">Ventas totales</div><div class="mv">$5,932M</div><div class="ms">Enero 2026</div></div>
+    <div class="met"><div class="ml">Total ingresos</div><div class="mv">$345.7M</div><div class="ms">Margen 5.83%</div></div>
+    <div class="met r"><div class="ml">Costos fijos</div><div class="mv">$216.3M</div><div class="ms">Gastos estructura</div></div>
+    <div class="met b"><div class="ml">Utilidad final</div><div class="mv">$88.7M</div><div class="ms">Incl. result. financieros</div></div>
+  </div>
+  <div id="tree-ene"></div>
+</div>
+
+<!-- FEBRERO -->
+<div id="v-feb" style="display:none">
+  <div class="mets">
+    <div class="met"><div class="ml">Ventas totales</div><div class="mv">$4,822M</div><div class="ms">Febrero 2026</div></div>
+    <div class="met a"><div class="ml">Total ingresos</div><div class="mv">$216.4M</div><div class="ms">Margen 4.49%</div></div>
+    <div class="met r"><div class="ml">Costos fijos</div><div class="mv">$210.4M</div><div class="ms">Gastos estructura</div></div>
+    <div class="met r"><div class="ml">Utilidad final</div><div class="mv" style="color:#C62828">-$31.4M</div><div class="ms">Resultado negativo</div></div>
+  </div>
+  <div id="tree-feb"></div>
+</div>
+
+<!-- ALERTAS -->
+<div id="v-alertas" style="display:none">
+  <div class="al d"><strong>⚠ Caída crítica entre enero y febrero</strong><ul><li>Enero: +$80.1M utilidad operativa → Febrero: -$42.3M. Caída de $122M en un mes.</li><li>Ventas bajaron 19% pero costos fijos casi no se movieron ($216M vs $210M).</li><li>Ingresos por comisiones cayeron 33%: de $272M a $183M.</li></ul></div>
+  <div class="al d"><strong>⚠ Pérdidas asumidas en febrero: -$16.4M</strong><ul><li>Ítem inexistente en enero; aparece en febrero dentro de Otros Ingresos.</li><li>Reduce ese rubro de $73M (enero) a $33.3M (febrero). Requiere investigación.</li></ul></div>
+  <div class="al w"><strong>⚠ Gastos bancarios: $90.7M acumulado</strong><ul><li>Impuesto al Crédito solo: $54.5M (60% del total bancario).</li><li>Supera al total de honorarios ($53.9M) y gastos comerciales ($11.3M).</li></ul></div>
+  <div class="al w"><strong>⚠ Honorarios de Marketing casi se duplican en febrero</strong><ul><li>Enero $3.17M → Febrero $7.22M, sin correlación con crecimiento de ventas.</li><li>Honorarios Consultoría: $12.3M acumulado sin referencia histórica.</li></ul></div>
+  <div class="al w"><strong>⚠ Gastos por errores operativos +416% en febrero</strong><ul><li>Enero: $688K → Febrero: $3.55M. Revisar procesos de emisión y control.</li></ul></div>
+  <div class="al ok"><strong>✓ Resultados financieros actúan como amortiguador</strong><ul><li>Intereses + diferencia de cambio aportaron $19.5M acumulado.</li><li>Sin este aporte la utilidad final sería $37.8M en lugar de $57.3M.</li></ul></div>
+  <div class="al w"><strong>⚠ Mantenimiento Sistemas: $3.67M solo en enero, $0 en febrero</strong><ul><li>Posible pago semestral/anual. Prorratear para análisis mensual correcto.</li></ul></div>
+  <div class="al d"><strong>⚠ Marzo a diciembre sin datos</strong><ul><li>Hojas MAR–DIC completamente en cero. Confirmar carga en ERP.</li></ul></div>
+</div>
+
+</div><!-- /body -->
+</div><!-- /wrap -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const f=v=>{
+  const a=Math.abs(v);
+  let s;
+  if(a>=1e9) s=(v/1e9).toFixed(2)+'B';
+  else if(a>=1e6) s=(v/1e6).toFixed(1)+'M';
+  else if(a>=1e3) s=(v/1e3).toFixed(0)+'K';
+  else s=Math.round(v)+'';
+  return (v<0?'-':'')+'$'+s.replace('-','');
+};
+const nc=v=>v>=0?'pos':'neg';
+
+const D=[
+  {L:'1.1 Utilidad — comisiones',e:272688959,fb:183119106,a:455808065,t:'i',subs:[
+    {n:'Comisiones',e:246745410,fb:167284748,a:414030158},
+    {n:'Travel',e:25943549,fb:15834358,a:41777907}
+  ]},
+  {L:'1.2 Otros ingresos',e:73017070,fb:33317732,a:106334803,t:'i',subs:[
+    {n:'Recupero Gtos. Admin.',e:43749751,fb:36538271,a:80288022},
+    {n:'Recupero Gtos. Reserva',e:15214135,fb:10941798,a:26155933},
+    {n:'MKT Neto TC MEP',e:11017068,fb:0,a:11017068},
+    {n:'Recupero Nemo',e:2521228,fb:488364,a:3009592},
+    {n:'Ingresos Incentivos',e:175000,fb:1168306,a:1343306},
+    {n:'Recupero Tarjeta',e:17941,fb:452349,a:470290},
+    {n:'Otros Ingresos',e:260682,fb:137940,a:398623},
+    {n:'Rappel',e:61265,fb:0,a:61265},
+    {n:'Pérdidas Asumidas ⚠',e:0,fb:-16409296,a:-16409296}
+  ]},
+  {L:'2.1 Gastos variables',e:-49294256,fb:-48345832,a:-97640088,t:'g',subs:[
+    {n:'Ingresos Brutos',e:-20233093,fb:-19167304,a:-39400398},
+    {n:'Comisiones pagadas',e:-24595300,fb:-21534285,a:-46129585},
+    {n:'Comercio e Industria',e:-3777708,fb:-3580796,a:-7358504},
+    {n:'Errores Operativos ⚠',e:-688155,fb:-3553238,a:-4241393},
+    {n:'Gastos Tarjetas',e:0,fb:-510208,a:-510208}
+  ]},
+  {L:'3.1 Gastos de personal',e:-119697621,fb:-129673707,a:-249371328,t:'g',bw:'w',subs:[
+    {n:'Sueldos',e:-93831297,fb:-104798433,a:-198629730},
+    {n:'Cargas Sociales',e:-19940954,fb:-18878952,a:-38819906},
+    {n:'Obra Social',e:-3727870,fb:-4447605,a:-8175475},
+    {n:'Capacitación',e:-860500,fb:-1147000,a:-2007500},
+    {n:'Agasajos',e:-1280000,fb:-299064,a:-1579064},
+    {n:'Otros Personal',e:-57000,fb:-102653,a:-159653}
+  ]},
+  {L:'3.2 Honorarios',e:-26265959,fb:-27599597,a:-53865556,t:'g',bw:'w',subs:[
+    {n:'Director',e:-9150000,fb:-7250000,a:-16400000},
+    {n:'Consultoría',e:-7648000,fb:-4638000,a:-12286000},
+    {n:'Marketing ⚠',e:-3173700,fb:-7222752,a:-10396452},
+    {n:'Sistemas',e:-3729050,fb:-3706292,a:-7435342},
+    {n:'Contables',e:-750000,fb:-1302479,a:-2052479},
+    {n:'Administrativos',e:-1815209,fb:-3480074,a:-5295283}
+  ]},
+  {L:'3.3 Mantenimiento',e:-5139703,fb:-194500,a:-5334203,t:'g',subs:[
+    {n:'Mant. Sistemas ⚠',e:-3677395,fb:0,a:-3677395},
+    {n:'Mant. Hardware',e:-970308,fb:-182500,a:-1152808},
+    {n:'Mant. Instalaciones',e:-480000,fb:0,a:-480000},
+    {n:'Mant. Oficinas',e:-12000,fb:-12000,a:-24000}
+  ]},
+  {L:'3.4 Servicios',e:-1099133,fb:-1836923,a:-2936056,t:'g',subs:[
+    {n:'Teléfono',e:-648641,fb:-747276,a:-1395917},
+    {n:'Agua',e:-318602,fb:-156392,a:-474994},
+    {n:'Internet',e:-131891,fb:-133594,a:-265485},
+    {n:'Luz',e:0,fb:-799662,a:-799662}
+  ]},
+  {L:'3.5 Impuestos',e:-519738,fb:-3602530,a:-4122268,t:'g',subs:[
+    {n:'Otros Impuestos ⚠',e:-1966,fb:-3067680,a:-3069646},
+    {n:'Imp. Inmuebles',e:-364639,fb:-379547,a:-744186},
+    {n:'Imp. Vehículo',e:-146370,fb:-155303,a:-301673},
+    {n:'Imp. Sellos',e:-6233,fb:0,a:-6233}
+  ]},
+  {L:'3.6 Seguros',e:-23708,fb:-593249,a:-616957,t:'g',subs:[
+    {n:'Otros Seguros',e:-23708,fb:-593249,a:-616957}
+  ]},
+  {L:'3.7 Gastos comerciales',e:-7522565,fb:-3809981,a:-11332546,t:'g',subs:[
+    {n:'Gastos de Viaje',e:-3578839,fb:-1574846,a:-5153685},
+    {n:'Otros Comerc.',e:-1433000,fb:-220000,a:-1653000},
+    {n:'Cuotas Asoc.',e:-841400,fb:-858100,a:-1699500},
+    {n:'Movilidad',e:-526113,fb:-609885,a:-1135998},
+    {n:'Marketing',e:-662497,fb:-220139,a:-882636},
+    {n:'Visitas Clientes',e:-235906,fb:-12800,a:-248706},
+    {n:'Gastos Grales.',e:-224811,fb:-224812,a:-449623},
+    {n:'Envíos',e:-20000,fb:-89400,a:-109400}
+  ]},
+  {L:'3.8 Otros gastos',e:-4006711,fb:-4375767,a:-8382478,t:'g',subs:[
+    {n:'Gastos de Oficina',e:-927298,fb:-1030102,a:-1957400},
+    {n:'Alquiler Piso 1',e:-1213666,fb:-1213666,a:-2427332},
+    {n:'Alquiler Piso 3',e:-909381,fb:-909381,a:-1818762},
+    {n:'Expensas Piso 1',e:-501920,fb:-533088,a:-1035008},
+    {n:'Expensas Piso 3',e:-368400,fb:-393616,a:-762016},
+    {n:'Donación',e:-86046,fb:-289015,a:-375061}
+  ]},
+  {L:'3.9 Gastos bancarios',e:-52004089,fb:-38701654,a:-90705743,t:'g',bw:'d',subs:[
+    {n:'Impuesto al Crédito ⚠',e:-30762801,fb:-23761370,a:-54524171},
+    {n:'Gastos Bancarios',e:-20870386,fb:-13956114,a:-34826500},
+    {n:'Gtos. Cta. Comitente',e:-161826,fb:-864841,a:-1026667},
+    {n:'Gastos Tarjetas',e:-209076,fb:-119329,a:-328406}
+  ]},
+  {L:'4.1 Resultados financieros',e:8606178,fb:10854314,a:19460492,t:'i',subs:[
+    {n:'Intereses Ganados',e:7840201,fb:5893903,a:13734104},
+    {n:'Dif. de Cambio',e:523823,fb:2500035,a:3023858},
+    {n:'Otros Financieros',e:242155,fb:2460376,a:2702531}
+  ]}
+];
+
+function buildTree(id,col){
+  const c=document.getElementById(id);
+  if(!c)return;
+  c.innerHTML='';
+  const totals={
+    anual:[['Total ingresos acum.','$562.1M',false],['Costos fijos acum.','-$426.7M',true],['Util. operativa acum.','$37.8M',false],['Resultados financieros','$19.5M',false],['UTILIDAD FINAL ACUM.','$57.3M',false]],
+    ene:[['Total ingresos enero','$345.7M',false],['Costos fijos enero','-$216.3M',true],['Util. operativa enero','$80.1M',false],['Resultados financieros','$8.6M',false],['UTILIDAD FINAL','$88.7M',false]],
+    feb:[['Total ingresos febrero','$216.4M',false],['Costos fijos febrero','-$210.4M',true],['Util. operativa febrero','-$42.3M',true],['Resultados financieros','$10.9M',false],['UTILIDAD FINAL','-$31.4M',true]]
+  }[col]||[];
+  totals.forEach(([lbl,val,isNeg])=>{
+    const d=document.createElement('div');
+    d.className='tr '+(isNeg?'r':'g');
+    d.innerHTML=`<span>${lbl}</span><span class="${isNeg?'neg':''}">${val}</span>`;
+    c.appendChild(d);
+  });
+  D.forEach(r=>{
+    const mv=col==='ene'?r.e:col==='feb'?r.fb:r.a;
+    const bh=r.bw?`<span class="bw ${r.bw}">${r.bw==='d'?'⚠ revisar':'⚠ atención'}</span>`:'';
+    let vals='';
+    if(col==='anual'){
+      vals=`<div class="sv">
+        <div class="cv"><span class="lh">ENE</span><span class="nv ${nc(r.e)}">${f(r.e)}</span></div>
+        <div class="cv"><span class="lh">FEB</span><span class="nv ${nc(r.fb)}">${f(r.fb)}</span></div>
+        <div class="cv"><span class="lh">ACUM.</span><span class="nv ${nc(r.a)}">${f(r.a)}</span></div>
+      </div>`;
+    } else {
+      vals=`<div class="sv"><div class="cv"><span class="lh">${col==='ene'?'ENERO':'FEBRERO'}</span><span class="nv ${nc(mv)}">${f(mv)}</span></div></div>`;
+    }
+    const subsH=r.subs.map(s=>{
+      const sv=col==='ene'?s.e:col==='feb'?s.fb:s.a;
+      let svH='';
+      if(col==='anual'){
+        svH=`<div class="svs"><span class="sv2 ${nc(s.e)}">${f(s.e)}</span><span class="sv2 ${nc(s.fb)}">${f(s.fb)}</span><span class="sv2 ${nc(s.a)}">${f(s.a)}</span></div>`;
+      } else {
+        svH=`<span class="sv2 ${nc(sv)}">${f(sv)}</span>`;
+      }
+      return `<div class="sr"><span class="sn">${s.n}</span>${svH}</div>`;
+    }).join('');
+    const sec=document.createElement('div');
+    sec.className='sec';
+    sec.innerHTML=`<div class="sh ${r.t==='g'?'g':''}" onclick="tog(this)"><div class="sl"><span class="ar">▶</span>${r.L}${bh}</div>${vals}</div><div class="sb">${subsH}</div>`;
+    c.appendChild(sec);
+  });
+}
+
+function tog(h){
+  h.querySelector('.ar').classList.toggle('o');
+  h.nextElementSibling.classList.toggle('o');
+}
+
+function setTab(v,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  ['anual','ene','feb','alertas'].forEach(id=>{
+    const el=document.getElementById('v-'+id);
+    if(el) el.style.display=id===v?'block':'none';
+  });
+}
+
+buildTree('tree-anual','anual');
+buildTree('tree-ene','ene');
+buildTree('tree-feb','feb');
+
+const isDark=matchMedia('(prefers-color-scheme: dark)').matches;
+const gColor=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';
+const tColor=isDark?'#aaa':'#555';
+const ctx=document.getElementById('cChart');
+if(ctx){
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+      datasets:[
+        {type:'bar',label:'Ingresos totales',data:[345.7,216.4,null,null,null,null,null,null,null,null,null,null],backgroundColor:'#43A047',borderRadius:3,borderWidth:0,order:2},
+        {type:'bar',label:'Costos fijos',data:[216.3,210.4,null,null,null,null,null,null,null,null,null,null],backgroundColor:'#E53935',borderRadius:3,borderWidth:0,order:3},
+        {type:'line',label:'Util. operativa',data:[80.1,-42.3,null,null,null,null,null,null,null,null,null,null],borderColor:'#FB8C00',backgroundColor:'transparent',borderWidth:2.5,pointRadius:7,pointBackgroundColor:'#FB8C00',pointBorderColor:'#fff',pointBorderWidth:2,tension:0,order:1,spanGaps:false}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.parsed.y!==null?`${ctx.dataset.label}: $${ctx.parsed.y}M`:'Sin datos'}}},
+      scales:{
+        x:{grid:{display:false},ticks:{color:tColor,font:{family:'Calibri',size:10}},border:{display:false}},
+        y:{ticks:{callback:v=>v+'M',color:tColor,font:{family:'Calibri',size:10}},grid:{color:gColor},border:{display:false}}
+      }
+    }
+  });
+}
+</script>
